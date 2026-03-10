@@ -1,0 +1,14 @@
+name = "idealista-agent-bot"
+main = "index.js"
+compatibility_date = "2024-01-01"
+
+# Variables no sensibles
+[vars]
+LOG_LEVEL = "INFO"
+
+# Las sensibles van en: wrangler secret put NOMBRE
+# TELEGRAM_BOT_TOKEN
+# SUPABASE_URL
+# SUPABASE_SERVICE_KEY
+# OPENAI_API_KEY
+# SUPABASE_MANAGEMENT_TOKEN

@@ -1,0 +1,16 @@
+app = "idealista-agent"
+primary_region = "ams"
+
+[build]
+
+[env]
+  LOG_LEVEL = "INFO"
+  SCORE_ALERT_THRESHOLD = "40"
+  MAX_PRICE = "1000000"
+  MUNICIPALITIES = "majadahonda,pozuelo,las_rozas"
+  CHECK_INTERVAL_MINUTES = "30"
+  OPENAI_MONTHLY_BUDGET_USD = "10.0"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"

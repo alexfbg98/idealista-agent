@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(supabase:*)",
+      "Bash(python3:*)",
+      "Read(//Users/alexfbg98/.config/supabase/**)",
+      "Read(//Users/alexfbg98/.supabase/**)",
+      "Bash(curl:*)",
+      "Bash(source:*)",
+      "Bash(ls:*)",
+      "Bash(.venv/bin/python3:*)",
+      "Bash(/tmp/debug_html.py:*)",
+      "Bash(/Users/alexfbg98/.fly/bin/flyctl version:*)",
+      "Bash(/Users/alexfbg98/.fly/bin/flyctl auth:*)",
+      "Bash(/Users/alexfbg98/.fly/bin/flyctl launch:*)",
+      "Bash(/Users/alexfbg98/.fly/bin/flyctl platform:*)",
+      "Bash(gh auth:*)",
+      "Bash(git:*)"
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+name: Pipeline inmobiliario
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'   # cada 30 minutos
+  workflow_dispatch:          # permite lanzarlo manualmente desde GitHub
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+
+      - name: Ejecutar pipeline
+        env:
+          SUPABASE_URL:        ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          OPENAI_API_KEY:      ${{ secrets.OPENAI_API_KEY }}
+          TELEGRAM_BOT_TOKEN:  ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID:    ${{ secrets.TELEGRAM_CHAT_ID }}
+          MAX_PRICE:           "1000000"
+          MUNICIPALITIES:      "majadahonda,pozuelo,las_rozas"
+          SCORE_ALERT_THRESHOLD: "40"
+          OPENAI_MONTHLY_BUDGET_USD: "10.0"
+          LOG_LEVEL:           "INFO"
+        run: python main.py run
+
+      - name: Actualizar Euríbor (solo a las 8h UTC)
+        if: ${{ github.event_name == 'schedule' && startsWith(github.event.schedule, '0 8') }}
+        env:
+          SUPABASE_URL:        ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: python main.py euribor
